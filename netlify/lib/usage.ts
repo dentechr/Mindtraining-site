@@ -1,5 +1,6 @@
 import { CONFIG } from './config';
 import { store } from './store';
+import { count } from './stats';
 
 // Per gebruiker alleen: de datum en hoeveel vragen er die dag zijn gesteld
 export interface UserRecord { day: string; used: number }
@@ -29,6 +30,8 @@ export async function useQuestion(h: string): Promise<{ ok: boolean; status: Sta
   if (!statusOf(r).canAsk) return { ok: false, status: statusOf(r) };
   r.used++;
   await users().set(h, r);
+  if (r.used === 1) await count('askers');
+  await count('questions');
   return { ok: true, status: statusOf(r) };
 }
 
@@ -37,4 +40,5 @@ export async function refundQuestion(h: string) {
   const r = await load(h);
   r.used = Math.max(0, r.used - 1);
   await users().set(h, r);
+  await count('questions', -1);
 }

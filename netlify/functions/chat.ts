@@ -7,6 +7,7 @@ import { env, json, langOf, readJson } from '../lib/http';
 import { queryPrompt, systemPrompt } from '../lib/prompt';
 import { search } from '../lib/search';
 import { refundQuestion, useQuestion } from '../lib/usage';
+import { count } from '../lib/stats';
 
 interface Msg { role: 'user' | 'assistant'; content: string }
 
@@ -33,7 +34,10 @@ export default async (req: Request) => {
   const question = messages[messages.length - 1].content;
 
   // Veiligheid eerst: bij een duidelijk crisissignaal geen coaching en geen kosten
-  if (isCrisis(question)) return json({ crisis: true });
+  if (isCrisis(question)) {
+    await count('crisis');
+    return json({ crisis: true });
+  }
 
   const use = await useQuestion(h);
   if (!use.ok) return json({ error: 'limit', status: use.status }, 402);

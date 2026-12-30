@@ -4,6 +4,7 @@ import { codeHash, emailHash, isEmail, makeToken, safeEqual } from '../lib/auth'
 import { json, readJson } from '../lib/http';
 import { store } from '../lib/store';
 import { getStatus } from '../lib/usage';
+import { countLogin } from '../lib/stats';
 
 interface CodeRecord { hash: string; exp: number; tries: number; sent: number[] }
 
@@ -21,6 +22,7 @@ export default async (req: Request) => {
     return json({ error: 'code' }, 400);
   }
   await codes.set(h, { ...rec, hash: '', exp: 0 }); // code is maar één keer bruikbaar
+  await countLogin(h);
   return json({ token: makeToken(h), status: await getStatus(h) });
 };
 
