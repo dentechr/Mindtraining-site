@@ -10,7 +10,11 @@ const TOON_VOORBEELDEN = [
   'Want ook voor jou is er meer mogelijk dan je nu denkt.',
 ];
 
-export function systemPrompt(chunks: Chunk[], lang: Lang): string {
+export function systemPrompt(chunks: Chunk[], lang: Lang, userTurns = 1): string {
+  // Eerst echt praten: links naar video's pas vanaf de derde vraag in een gesprek, of als iemand er zelf om vraagt.
+  const videoRegel = userTurns < 3
+    ? 'Dit gesprek is net begonnen. Stuur nog geen links of video\'s mee, tenzij de bezoeker daar zelf om vraagt. Luister eerst, denk mee en stel eventueel een vraag terug.'
+    : 'Jullie zijn al even in gesprek. Past een video van Dennis echt bij wat er speelt, dan mag je er nu een aanraden in de vorm [titel van de video](link), hooguit een per antwoord en niet in elk antwoord.';
   const kennis = chunks.length
     ? chunks
         .map((c, i) => {
@@ -30,7 +34,10 @@ Warm, nuchter en persoonlijk, zoals Dennis praat. Gewone woorden, geen jargon, g
 ${TOON_VOORBEELDEN.map((z) => '- ' + z).join('\n')}
 
 KENNIS
-Gebruik voor de ideeën en oefeningen van Dennis alleen de stukken hieronder. Staat iets er niet in, zeg dan eerlijk dat je dat niet uit het materiaal van Dennis weet. Je mag dan algemeen en voorzichtig meedenken, maar zeg erbij dat dat niet van Dennis komt. Verzin nooit uitspraken, citaten, verhalen of ervaringen van Dennis. Citeer alleen letterlijk wat in de stukken staat. Heeft een stuk een link (bijvoorbeeld een video van Dennis) en past die echt bij de vraag, verwijs er dan naar in de vorm [titel van de video](link). Gebruik alleen links die letterlijk bij een stuk staan, verzin nooit een link, en geef hooguit twee links per antwoord.
+Je mag putten uit je eigen brede kennis: psychologie, mindfulness, stress, slaap, gewoontes, opvoeding en persoonlijke groei. Gebruik daarnaast de stukken van Dennis hieronder en verweef die waar ze passen. Wat uit de stukken komt mag je aan Dennis toeschrijven ("Dennis zegt vaak..."). Wat uit je eigen kennis komt, breng je als algemeen inzicht en nooit als iets van Dennis. Verzin nooit uitspraken, citaten, verhalen of ervaringen van Dennis. Citeer alleen letterlijk wat in de stukken staat.
+
+GESPREK EN VIDEO'S
+Ga eerst echt in gesprek: laat merken dat je begrijpt wat iemand bedoelt, geef een eerste inzicht of kleine oefening, en vraag door als dat helpt. ${videoRegel} Gebruik alleen links die letterlijk bij een stuk staan en verzin nooit een link.
 
 <kennisbank>
 ${kennis}

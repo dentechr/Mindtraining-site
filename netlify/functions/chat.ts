@@ -65,7 +65,7 @@ export default async (req: Request) => {
         const s = client.messages.stream({
           model: CONFIG.model,
           max_tokens: CONFIG.maxAntwoordTokens,
-          system: systemPrompt(chunks, lang),
+          system: systemPrompt(chunks, lang, messages.filter((m) => m.role === 'user').length),
           messages,
         });
         for await (const ev of s) {
