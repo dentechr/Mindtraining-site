@@ -10,14 +10,14 @@ Alles in deze map is wat de chatbot "weet" van jou. Per vraag zoekt hij alleen d
 ```
    ---
    titel: Video: Claim je eigen kracht
-   bron: https://www.youtube.com/watch?v=RVDm\\\_wlro8g
+   bron: https://www.youtube.com/watch?v=RVDm\\\\\\\_wlro8g
    ---
    ```
 
 3. Plak daaronder de tekst. Kopjes maak je met `## Kopje`. Lange stukken worden automatisch opgeknipt.
 4. Publiceer je site opnieuw. De chatbot gebruikt het nieuwe materiaal meteen.
 
-Bestanden die met `\\\_` beginnen en dit LEESMIJ-bestand worden overgeslagen.
+Bestanden die met `\\\\\\\_` beginnen en dit LEESMIJ-bestand worden overgeslagen.
 
 
 
