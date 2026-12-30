@@ -1,0 +1,417 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* New Immersive Color Palette */
+    --sky-blue: #5BA8FF;
+    --deep-blue: #1E3C72;
+    --golden-light: #FFD37A;
+    --soft-lavender: #C8B6FF;
+    --forest-green: #3E7C59;
+    
+    /* Extended palette */
+    --sky-light: #8EC5FF;
+    --sky-dark: #3A7BD5;
+    --gold-deep: #E5B84C;
+    --lavender-soft: #DDD4FF;
+    --ocean-blue: #4A90A4;
+    
+    /* Background gradients */
+    --bg-hero: linear-gradient(180deg, #1E3C72 0%, #5BA8FF 50%, #8EC5FF 100%);
+    --bg-sunrise: linear-gradient(180deg, #FFD37A 0%, #FFA07A 50%, #C8B6FF 100%);
+    --bg-ocean: linear-gradient(180deg, #4A90A4 0%, #5BA8FF 50%, #8EC5FF 100%);
+    --bg-golden: linear-gradient(180deg, #1E3C72 0%, #3A7BD5 30%, #FFD37A 100%);
+    --bg-sky: linear-gradient(180deg, #E8F4FF 0%, #C8E0FF 50%, #A8D0FF 100%);
+    
+    /* Text colors */
+    --text-primary: #FFFFFF;
+    --text-secondary: rgba(255, 255, 255, 0.85);
+    --text-muted: rgba(255, 255, 255, 0.6);
+    --text-dark: #1E3C72;
+    
+    /* UI colors */
+    --glass-bg: rgba(255, 255, 255, 0.1);
+    --glass-border: rgba(255, 255, 255, 0.2);
+    --glass-blur: 20px;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+  
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--deep-blue);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100vh;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+  }
+}
+
+@layer components {
+  /* Glassmorphism card */
+  .glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+  }
+  
+  /* Glassmorphism navigation */
+  .glass-nav {
+    background: transparent;
+    transition: all 0.4s ease;
+  }
+  
+  .glass-nav.scrolled {
+    background: rgba(30, 60, 114, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  
+  /* Label styling */
+  .label-micro {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    line-height: 1.4;
+    color: var(--golden-light);
+  }
+  
+  /* Primary button with glow */
+  .btn-glow {
+    @apply px-8 py-4 rounded-full font-medium transition-all duration-300 relative overflow-hidden;
+    background: linear-gradient(135deg, var(--golden-light) 0%, var(--gold-deep) 100%);
+    color: var(--deep-blue);
+    box-shadow: 0 4px 30px rgba(255, 211, 122, 0.4),
+                0 0 60px rgba(255, 211, 122, 0.2);
+  }
+  
+  .btn-glow:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 8px 40px rgba(255, 211, 122, 0.5),
+                0 0 80px rgba(255, 211, 122, 0.3);
+  }
+  
+  .btn-glow::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: left 0.5s ease;
+  }
+  
+  .btn-glow:hover::before {
+    left: 100%;
+  }
+  
+  /* Outline button */
+  .btn-outline-glow {
+    @apply px-8 py-4 rounded-full font-medium transition-all duration-300;
+    background: transparent;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    color: white;
+    backdrop-filter: blur(10px);
+  }
+  
+  .btn-outline-glow:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: var(--golden-light);
+    box-shadow: 0 0 30px rgba(255, 211, 122, 0.3);
+    transform: translateY(-2px);
+  }
+  
+  /* Section base */
+  .section-full {
+    @apply w-full min-h-screen relative overflow-hidden;
+  }
+  
+  /* Background layers */
+  .bg-layer {
+    @apply absolute inset-0 w-full h-full;
+  }
+  
+  /* Parallax container */
+  .parallax-container {
+    @apply relative overflow-hidden;
+    transform-style: preserve-3d;
+    perspective: 1000px;
+  }
+  
+  /* Gradient overlays */
+  .gradient-overlay {
+    @apply absolute inset-0;
+    background: linear-gradient(180deg, 
+      rgba(30, 60, 114, 0.3) 0%, 
+      transparent 30%, 
+      transparent 70%, 
+      rgba(30, 60, 114, 0.4) 100%);
+  }
+  
+  /* Text glow effect */
+  .text-glow-gold {
+    text-shadow: 0 0 40px rgba(255, 211, 122, 0.5),
+                 0 0 80px rgba(255, 211, 122, 0.3);
+  }
+  
+  /* Floating animation */
+  .float-gentle {
+    animation: float-gentle 6s ease-in-out infinite;
+  }
+  
+  /* Book card hover */
+  .book-card {
+    @apply transition-all duration-500;
+    transform-style: preserve-3d;
+  }
+  
+  .book-card:hover {
+    transform: translateY(-15px) rotateY(5deg);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3),
+                0 0 40px rgba(255, 211, 122, 0.2);
+  }
+  
+  /* Video thumbnail hover */
+  .video-thumb {
+    @apply transition-all duration-500 overflow-hidden rounded-2xl;
+  }
+  
+  .video-thumb:hover {
+    transform: scale(1.03);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+  }
+  
+  .video-thumb img {
+    @apply transition-transform duration-700;
+  }
+  
+  .video-thumb:hover img {
+    transform: scale(1.1);
+  }
+  
+  /* Input field glow */
+  .input-glow {
+    @apply w-full px-6 py-4 rounded-full bg-white/10 border border-white/20 text-white placeholder-white/50 transition-all duration-300;
+    backdrop-filter: blur(10px);
+  }
+  
+  .input-glow:focus {
+    outline: none;
+    border-color: var(--golden-light);
+    box-shadow: 0 0 30px rgba(255, 211, 122, 0.3);
+  }
+  
+  /* Navigation link underline */
+  .nav-link {
+    @apply relative text-white/80 hover:text-white transition-colors duration-300;
+  }
+  
+  .nav-link::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-0 h-0.5 bg-golden transition-all duration-300;
+  }
+  
+  .nav-link:hover::after {
+    @apply w-full;
+  }
+  
+  /* Particle canvas */
+  .particles-canvas {
+    @apply fixed inset-0 pointer-events-none;
+    z-index: 1;
+  }
+  
+  /* Content wrapper */
+  .content-wrapper {
+    @apply relative z-10;
+  }
+}
+
+@layer utilities {
+  /* Animation delays */
+  .animation-delay-100 { animation-delay: 100ms; }
+  .animation-delay-200 { animation-delay: 200ms; }
+  .animation-delay-300 { animation-delay: 300ms; }
+  .animation-delay-500 { animation-delay: 500ms; }
+  .animation-delay-700 { animation-delay: 700ms; }
+  .animation-delay-1000 { animation-delay: 1000ms; }
+  
+  /* Gradient text */
+  .text-gradient-gold {
+    background: linear-gradient(135deg, var(--golden-light) 0%, #FFF 50%, var(--golden-light) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  /* Full width */
+  .w-full-screen {
+    width: 100vw;
+    max-width: 100%;
+  }
+}
+
+/* Keyframes */
+@keyframes float-gentle {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-20px) rotate(2deg);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes drift {
+  0% {
+    transform: translateX(-5%);
+  }
+  100% {
+    transform: translateX(5%);
+  }
+}
+
+@keyframes cloud-drift {
+  0% {
+    transform: translateX(0) translateY(0);
+  }
+  25% {
+    transform: translateX(2%) translateY(-1%);
+  }
+  50% {
+    transform: translateX(0) translateY(-2%);
+  }
+  75% {
+    transform: translateX(-2%) translateY(-1%);
+  }
+  100% {
+    transform: translateX(0) translateY(0);
+  }
+}
+
+/* Animation classes */
+.pulse-glow {
+  animation: pulse-glow 4s ease-in-out infinite;
+}
+
+.shimmer {
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(255,255,255,0.1) 50%, 
+    transparent 100%);
+  background-size: 200% 100%;
+  animation: shimmer 3s infinite;
+}
+
+.cloud-drift-slow {
+  animation: cloud-drift 20s ease-in-out infinite;
+}
+
+.cloud-drift-medium {
+  animation: cloud-drift 15s ease-in-out infinite;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--deep-blue);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--sky-blue), var(--soft-lavender));
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--golden-light), var(--sky-blue));
+}
+
+/* Selection styling */
+::selection {
+  background: rgba(255, 211, 122, 0.4);
+  color: white;
+}
+
+/* Mobile optimizations */
+@media (max-width: 768px) {
+  .section-full {
+    min-height: auto;
+    padding: 80px 0;
+  }
+  
+  .glass-card {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+}
+
+/* Mind Moment: ademende cirkel */
+@keyframes ds-breathe {
+  0%, 100% { transform: scale(0.82); }
+  50% { transform: scale(1.04); }
+}
+.ds-breathe { animation: ds-breathe 9s ease-in-out infinite; }
+.ds-breathe-rev { animation: ds-breathe 9s ease-in-out infinite reverse; }
+@media (prefers-reduced-motion: reduce) {
+  .ds-breathe, .ds-breathe-rev { animation: none; }
+}
+
+/* Kompas: ademende ringen en een rustig bewegende naald */
+@keyframes kp-breathe { 0%, 100% { transform: scale(1); opacity: .6; } 50% { transform: scale(1.22); opacity: 0; } }
+@keyframes kp-sway { 0%, 100% { transform: translate(64px, 64px) rotate(20deg); } 50% { transform: translate(64px, 64px) rotate(50deg); } }
+.kp-alive .kp-ring { position: absolute; inset: 0; border-radius: 9999px; border: 2px solid #FFD37A; animation: kp-breathe 4s ease-in-out infinite; pointer-events: none; }
+.kp-alive .kp-ring2 { animation-delay: 2s; }
+.kp-needle { transform-box: view-box; transform-origin: 0 0; animation: kp-sway 5s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .kp-alive .kp-ring, .kp-needle { animation: none; } }

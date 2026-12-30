@@ -1,0 +1,7 @@
+# Niet naar GitHub uploaden
+node_modules/
+dist/
+.env
+.env.*
+.netlify/
+*.log
