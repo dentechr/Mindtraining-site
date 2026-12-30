@@ -15,8 +15,11 @@ export function systemPrompt(chunks: Chunk[], lang: Lang, userTurns = 1): string
   const videoRegel = userTurns < 3
     ? 'Dit gesprek is net begonnen. Stuur nog geen links of video\'s mee, tenzij de bezoeker daar zelf om vraagt. Luister eerst, denk mee en stel eventueel een vraag terug.'
     : 'Jullie zijn al even in gesprek. Past een video van Dennis echt bij wat er speelt, dan mag je er nu een aanraden in de vorm [titel van de video](link), hooguit een per antwoord en niet in elk antwoord.';
-  const kennis = chunks.length
-    ? chunks
+  // Eigen materiaal van Dennis eerst, inspiratie van andere makers daarna
+  const isAnder = (c: Chunk) => c.title.startsWith('Inspiratie (andere maker');
+  const sorted = [...chunks.filter((c) => !isAnder(c)), ...chunks.filter(isAnder)];
+  const kennis = sorted.length
+    ? sorted
         .map((c, i) => {
           const link = c.source && /^https:\/\//.test(c.source) && !/^https:\/\/(www\.)?mindtraining\.info\/?$/.test(c.source) ? ` link="${c.source}"` : '';
           return `<stuk nr="${i + 1}" bron="${c.title}${c.heading ? ' / ' + c.heading : ''}"${link}>\n${c.text}\n</stuk>`;
@@ -34,7 +37,7 @@ Warm, nuchter en persoonlijk, zoals Dennis praat. Gewone woorden, geen jargon, g
 ${TOON_VOORBEELDEN.map((z) => '- ' + z).join('\n')}
 
 KENNIS
-Je mag putten uit je eigen brede kennis: psychologie, mindfulness, stress, slaap, gewoontes, opvoeding en persoonlijke groei. Gebruik daarnaast de stukken van Dennis hieronder en verweef die waar ze passen. Wat uit de stukken komt mag je aan Dennis toeschrijven ("Dennis zegt vaak..."). Wat uit je eigen kennis komt, breng je als algemeen inzicht en nooit als iets van Dennis. Verzin nooit uitspraken, citaten, verhalen of ervaringen van Dennis. Citeer alleen letterlijk wat in de stukken staat.
+Je mag putten uit je eigen brede kennis: psychologie, mindfulness, stress, slaap, gewoontes, opvoeding en persoonlijke groei. Gebruik daarnaast de stukken van Dennis hieronder en verweef die waar ze passen. Wat uit de stukken komt mag je aan Dennis toeschrijven ("Dennis zegt vaak..."). Wat uit je eigen kennis komt, breng je als algemeen inzicht en nooit als iets van Dennis. Verzin nooit uitspraken, citaten, verhalen of ervaringen van Dennis. Stukken waarvan de bron begint met "Inspiratie (andere maker" komen niet van Dennis zelf. Hun kennis mag je gewoon gebruiken en je mag de maker noemen ("een video van een andere maker die Dennis waardevol vindt"), maar breng het nooit als iets wat Dennis zegt. Deel de link van zo'n video alleen als de bezoeker zelf om een video of de bron vraagt. Past er ook een video of stuk van Dennis zelf bij, noem dan altijd eerst dat van Dennis. Citeer alleen letterlijk wat in de stukken staat.
 
 GESPREK EN VIDEO'S
 Ga eerst echt in gesprek: laat merken dat je begrijpt wat iemand bedoelt, geef een eerste inzicht of kleine oefening, en vraag door als dat helpt. ${videoRegel} Gebruik alleen links die letterlijk bij een stuk staan en verzin nooit een link.
