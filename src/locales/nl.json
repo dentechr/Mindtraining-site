@@ -40,7 +40,10 @@
     "bio2": "Eerst vond ik meditatie tijdverspilling. Toch bleef ik het proberen, en ik kreeg meer rust en meer contact met mijn gevoel. Ik ging steeds meer doen wat ik leuk vind. Ik ontdekte dat je jezelf en je oude overtuigingen kunt veranderen, en leerde niet alleen mijn lichaam te trainen, maar ook mijn hoofd.\n\nZo ontstond Mind Training. Ik ben zelf nog onderweg, en dat is precies waarom ik dit deel. Ik wil dat jij gaat zien dat er ook voor jou meer mogelijk is.",
     "intro_full": "Ik ben geen goeroe. Ik heb gewoon een baan als engineer in de audiovisuele branche en sta met beide benen op de grond. Maar inmiddels sta ik wel open voor alles wat we niet kunnen verklaren.",
     "bio1_full": "Ik groeide op in een omgeving waar niemand praatte over geloof of spiritualiteit. Wat ik van binnen voelde, kon ik nergens kwijt. Ik dacht dat ik niet normaal was en hield het voor mezelf.\n\nTot er zoveel gebeurde in mijn leven dat te toevallig was om te negeren, en eigenlijk niet te beschrijven. Ik moest het wel gaan ontdekken. Er ging een wereld voor me open. Ik was niet alleen. En mijn gevoel wist meer dan mijn hoofd kon verklaren.",
-    "bio2_full": "Eerst vond ik meditatie tijdverspilling. Toch bleef ik het proberen, en ik kreeg meer rust en meer contact met mijn gevoel. Ik ging steeds meer doen wat ik leuk vind. Ik ontdekte dat je jezelf en je oude overtuigingen kunt veranderen, en leerde niet alleen mijn lichaam te trainen, maar ook mijn hoofd.\n\nZo ontstond Mind Training. Ik ben zelf nog onderweg, en dat is precies waarom ik dit deel. Ik wil dat jij gaat zien dat er ook voor jou meer mogelijk is."
+    "bio2_full": "Eerst vond ik meditatie tijdverspilling. Toch bleef ik het proberen, en ik kreeg meer rust en meer contact met mijn gevoel. Ik ging steeds meer doen wat ik leuk vind. Ik ontdekte dat je jezelf en je oude overtuigingen kunt veranderen, en leerde niet alleen mijn lichaam te trainen, maar ook mijn hoofd.\n\nZo ontstond Mind Training. Ik ben zelf nog onderweg, en dat is precies waarom ik dit deel. Ik wil dat jij gaat zien dat er ook voor jou meer mogelijk is.",
+    "support_title": "Steun Mind Training",
+    "support_text": "Heb je iets aan mijn verhalen, video's of aan Kompas? Met een vrijwillige bijdrage help je mij om alles gratis te blijven delen. Je kiest zelf het bedrag, vanaf 1 euro. Als dank krijg je 10 extra vragen aan Kompas.",
+    "support_button": "Doneer"
   },
   "methode": {
     "label": "De Methode",
@@ -377,7 +380,7 @@
     "welcome_text": "Je logt in met je e-mailadres. Je krijgt een code, een wachtwoord is niet nodig. Zo kunnen we bijhouden hoeveel vragen je vandaag nog hebt.",
     "disclaimer_ai": "Kompas is een AI en niet Dennis zelf. Hij kan fouten maken.",
     "disclaimer_therapy": "Het is geen vervanging voor therapie of medische hulp.",
-    "disclaimer_free": "Gratis, 10 vragen per dag.",
+    "disclaimer_free": "Gratis, 5 vragen per dag.",
     "email_label": "Je e-mailadres",
     "email_placeholder": "naam@voorbeeld.nl",
     "consent": "Ik ga akkoord met de korte privacytekst.",
@@ -393,7 +396,7 @@
     "first_message": "Fijn dat je er bent. Waar loop je tegenaan, of waar ben je nieuwsgierig naar? Vertel het maar in je eigen woorden.",
     "placeholder": "Typ je vraag...",
     "send": "Versturen",
-    "footer_ai": "Kompas is een AI, niet Dennis zelf. Geen therapie.",
+    "footer_ai": "Kompas is een AI en kan fouten maken. Geen therapie.",
     "left_count_one": "Nog {{count}} vraag vandaag",
     "left_count_other": "Nog {{count}} vragen",
     "left_none": "Je vragen voor vandaag zijn op",
@@ -403,7 +406,7 @@
     "crisis_other": "Woon je buiten Nederland? Bel het lokale alarmnummer of zoek een hulplijn in je land via",
     "crisis_stop": "Hier stopt de coaching even. Je verdient echte hulp van een mens.",
     "limit_title": "Je vragen voor vandaag zijn op",
-    "limit_text": "Morgen heb je weer 10 vragen. Zo blijft de chat voor iedereen gratis.",
+    "limit_text": "Morgen heb je weer {{count}} gratis vragen. Zo blijft Kompas voor iedereen gratis.",
     "err_consent": "Vink eerst aan dat je akkoord gaat met de privacytekst.",
     "err_email": "Dit e-mailadres lijkt niet te kloppen.",
     "err_too_many": "Te veel pogingen. Probeer het over een uur opnieuw.",
@@ -415,7 +418,7 @@
     "err_general": "Er ging iets mis bij het maken van een antwoord. Je vraag is niet meegeteld. Probeer het zo nog eens.",
     "support_text": "Heb je iets aan deze gesprekken? Met een vrijwillige bijdrage help je de chat gratis te houden.",
     "support_button": "Steun Mind Training",
-    "support_note": "Je kiest zelf het bedrag. De betaling loopt via Gumroad.",
+    "support_note": "Je kiest zelf het bedrag, vanaf 1 euro. De betaling loopt via Gumroad.",
     "support_link": "Steun de chat",
     "subtitle_short": "AI-assistent",
     "start_title": "Hoi, ik ben Kompas",
@@ -438,6 +441,14 @@
     "msg_err_send": "Het bericht kon niet worden verstuurd. Probeer het later opnieuw, of gebruik het contactformulier onderaan de pagina.",
     "sent_title": "Bericht verstuurd",
     "sent_text": "Dank je wel. Dennis leest je bericht zelf en neemt persoonlijk contact met je op.",
-    "sent_back": "Terug"
+    "sent_back": "Terug",
+    "counter": "{{used}}/{{limit}} vragen vandaag",
+    "counter_bonus_one": "+{{count}} extra",
+    "counter_bonus_other": "+{{count}} extra",
+    "support_extra": "Wil je nu verder praten? Met een donatie vanaf 1 euro krijg je direct 10 extra vragen, en help je Kompas gratis te houden voor iedereen.",
+    "support_same_email": "Gebruik bij het betalen hetzelfde e-mailadres als waarmee je bij Kompas bent ingelogd. Kom daarna terug en klik hieronder.",
+    "support_done": "Ik heb gedoneerd, haal mijn vragen op",
+    "support_checking": "Even kijken...",
+    "support_not_yet": "Je extra vragen zijn nog niet binnen. Het kan een minuutje duren, probeer het zo nog eens. Gebruikte je een ander e-mailadres? Stuur Dennis dan een bericht."
   }
 }

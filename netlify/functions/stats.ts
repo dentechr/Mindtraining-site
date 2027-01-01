@@ -7,7 +7,7 @@ import { readStats, type DayStats } from '../lib/stats';
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c] as string);
 
 function sum(rows: { day: string; s: DayStats }[], from?: string) {
-  const t = { logins: 0, newUsers: 0, askers: 0, questions: 0, crisis: 0 };
+  const t = { logins: 0, newUsers: 0, askers: 0, questions: 0, crisis: 0, donations: 0 };
   for (const r of rows) {
     if (from && r.day < from) continue;
     for (const k of Object.keys(t) as (keyof typeof t)[]) t[k] += r.s[k];
@@ -38,9 +38,9 @@ export default async (req: Request) => {
     <section class="card"><h2>${title}</h2>
       <div class="big">${t.newUsers}</div><div class="lbl">nieuwe bezoekers</div>
       <ul><li><b>${t.logins}</b> keer ingelogd</li><li><b>${t.questions}</b> vragen gesteld</li>
-      <li><b>${t.crisis}</b> keer crisishulp getoond</li></ul></section>`;
+      <li><b>${t.crisis}</b> keer crisishulp getoond</li><li><b>${t.donations}</b> donaties</li></ul></section>`;
 
-  const table = rows.slice(0, 90).map((r) => `<tr><td>${esc(r.day)}</td><td>${r.s.newUsers}</td><td>${r.s.logins}</td><td>${r.s.askers}</td><td>${r.s.questions}</td><td>${r.s.crisis}</td></tr>`).join('');
+  const table = rows.slice(0, 90).map((r) => `<tr><td>${esc(r.day)}</td><td>${r.s.newUsers}</td><td>${r.s.logins}</td><td>${r.s.askers}</td><td>${r.s.questions}</td><td>${r.s.crisis}</td><td>${r.s.donations}</td></tr>`).join('');
 
   const html = `<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>Kompas, gebruik</title>
@@ -56,8 +56,8 @@ th{color:#FFD37A;font-weight:600;font-size:14px}.note{color:rgba(243,239,230,.6)
 </style></head><body><main>
 <h1>Kompas, gebruik</h1><p class="sub">Alleen getallen, geen e-mailadressen of gesprekken. Bijgewerkt ${esc(new Date().toLocaleString('nl-NL', { timeZone: 'Europe/Amsterdam' }))}.</p>
 <div class="grid">${blocks.map(([t, v]) => card(t, v)).join('')}</div>
-<table><thead><tr><th>Dag</th><th>Nieuw</th><th>Ingelogd</th><th>Vragenstellers</th><th>Vragen</th><th>Crisis</th></tr></thead>
-<tbody>${table || '<tr><td colspan="6">Nog geen gebruik geteld.</td></tr>'}</tbody></table>
+<table><thead><tr><th>Dag</th><th>Nieuw</th><th>Ingelogd</th><th>Vragenstellers</th><th>Vragen</th><th>Crisis</th><th>Donaties</th></tr></thead>
+<tbody>${table || '<tr><td colspan="7">Nog geen gebruik geteld.</td></tr>'}</tbody></table>
 <p class="note">Nieuw = voor het eerst ingelogd. Vragenstellers = verschillende bezoekers die die dag minstens één vraag stelden. De telling begint vanaf het moment dat deze teller online staat.</p>
 </main></body></html>`;
 

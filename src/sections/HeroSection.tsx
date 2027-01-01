@@ -86,7 +86,7 @@ export default function HeroSection() {
   }, []);
 
   return (
-    <section ref={sectionRef} id="hero" className="section-full relative flex items-center justify-center min-h-screen">
+    <section ref={sectionRef} id="hero" className="section-full relative flex items-start lg:items-center justify-center min-h-screen">
 
       <div ref={bgRef} className="absolute inset-0 w-full h-full">
         <img src="/images/hero_mountain_sunrise.jpg" alt="Mountain sunrise" className="w-full h-full object-cover" />
@@ -108,7 +108,7 @@ export default function HeroSection() {
         ))}
       </div>
 
-      <div ref={contentRef} className="relative z-10 w-full px-4 sm:px-6 lg:px-12 xl:px-20 pt-32 lg:pt-40">
+      <div ref={contentRef} className="relative z-10 w-full px-4 sm:px-6 lg:px-12 xl:px-20 pt-20 sm:pt-28 lg:pt-40">
         <div className="max-w-5xl mx-auto text-center">
 
           <div ref={subheadlineRef} className="mb-8">
@@ -134,11 +134,15 @@ export default function HeroSection() {
                   <p className="text-golden text-[15px] md:text-[17px] leading-relaxed" style={{ textShadow: '0 2px 16px rgba(0,0,0,0.95), 0 1px 4px rgba(0,0,0,0.8)' }}>
                     {t('hero.p1')}
                   </p>
-                  <p className="text-white/80 text-sm md:text-base leading-relaxed" style={{ textShadow: '0 2px 12px rgba(0,0,0,0.95), 0 1px 4px rgba(0,0,0,0.7)' }}>
+                  <p className="hidden md:block text-white/80 text-sm md:text-base leading-relaxed" style={{ textShadow: '0 2px 12px rgba(0,0,0,0.95), 0 1px 4px rgba(0,0,0,0.7)' }}>
                     {t('hero.p2')}
                   </p>
                 </div>
               </div>
+              {/* Op de telefoon staat dit stuk onder de foto, over de hele breedte */}
+              <p className="md:hidden text-white/80 text-sm leading-relaxed pt-1" style={{ textShadow: '0 2px 12px rgba(0,0,0,0.95), 0 1px 4px rgba(0,0,0,0.7)' }}>
+                {t('hero.p2')}
+              </p>
 
               {/* Gouden scheiding */}
               <div className="flex items-center justify-center gap-2 py-5">

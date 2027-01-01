@@ -7,10 +7,11 @@ export interface DayStats {
   askers: number;      // verschillende bezoekers die die dag een vraag stelden
   questions: number;   // aantal vragen
   crisis: number;      // keren dat de crisishulp werd getoond
+  donations: number;   // donaties via Gumroad
 }
 export type StatKey = keyof DayStats;
 
-const empty = (): DayStats => ({ logins: 0, newUsers: 0, askers: 0, questions: 0, crisis: 0 });
+const empty = (): DayStats => ({ logins: 0, newUsers: 0, askers: 0, questions: 0, crisis: 0, donations: 0 });
 export const statsDay = () => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Amsterdam' }).format(new Date());
 const stats = () => store('chat-stats');
 

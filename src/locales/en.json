@@ -40,7 +40,10 @@
     "bio2": "At first I thought meditation was a waste of time. Still, I kept trying, and I found more calm and more connection with my feelings. I started doing more and more of what I love. I discovered that you can change yourself and your old beliefs, and I learned to train not only my body, but also my mind.\n\nThat is how Mind Training was born. I'm still on the journey myself, and that's exactly why I share this. I want you to see that more is possible for you too.",
     "intro_full": "I'm no guru. I simply work as an engineer in the audiovisual industry and have both feet on the ground. But by now I am open to everything we cannot explain.",
     "bio1_full": "I grew up in an environment where nobody talked about faith or spirituality. What I felt inside, I had nowhere to put. I thought I wasn't normal and kept it to myself.\n\nUntil so much happened in my life that was too coincidental to ignore, and honestly hard to describe. I simply had to explore it. A whole world opened up for me. I wasn't alone. And my feeling knew more than my head could explain.",
-    "bio2_full": "At first I thought meditation was a waste of time. Still, I kept trying, and I found more calm and more connection with my feelings. I started doing more and more of what I love. I discovered that you can change yourself and your old beliefs, and I learned to train not only my body, but also my mind.\n\nThat is how Mind Training was born. I'm still on the journey myself, and that's exactly why I share this. I want you to see that more is possible for you too."
+    "bio2_full": "At first I thought meditation was a waste of time. Still, I kept trying, and I found more calm and more connection with my feelings. I started doing more and more of what I love. I discovered that you can change yourself and your old beliefs, and I learned to train not only my body, but also my mind.\n\nThat is how Mind Training was born. I'm still on the journey myself, and that's exactly why I share this. I want you to see that more is possible for you too.",
+    "support_title": "Support Mind Training",
+    "support_text": "Do my stories, videos or Kompas help you? A voluntary contribution helps me keep sharing everything for free. You choose the amount, from 1 euro. As a thank you, you get 10 extra questions for Kompas.",
+    "support_button": "Donate"
   },
   "methode": {
     "label": "The Method",
@@ -377,7 +380,7 @@
     "welcome_text": "You log in with your email address. You'll get a code, no password needed. That way we can keep track of how many questions you have left today.",
     "disclaimer_ai": "Kompas is an AI, not Dennis himself. It can make mistakes.",
     "disclaimer_therapy": "It is not a substitute for therapy or medical help.",
-    "disclaimer_free": "Free, 10 questions a day.",
+    "disclaimer_free": "Free, 5 questions a day.",
     "email_label": "Your email address",
     "email_placeholder": "name@example.com",
     "consent": "I agree to the short privacy notice.",
@@ -393,7 +396,7 @@
     "first_message": "Glad you're here. What are you running into, or what are you curious about? Just tell me in your own words.",
     "placeholder": "Type your question...",
     "send": "Send",
-    "footer_ai": "Kompas is an AI, not Dennis himself. Not therapy.",
+    "footer_ai": "Kompas is an AI and can make mistakes. Not therapy.",
     "left_count_one": "{{count}} question left today",
     "left_count_other": "{{count}} questions left",
     "left_none": "Your questions for today are used up",
@@ -403,7 +406,7 @@
     "crisis_other": "Outside the Netherlands? Call your local emergency number or find a helpline in your country at",
     "crisis_stop": "The coaching pauses here. You deserve real help from a person.",
     "limit_title": "Your questions for today are used up",
-    "limit_text": "Tomorrow you'll have 10 questions again. That way the chat stays free for everyone.",
+    "limit_text": "Tomorrow you get {{count}} free questions again. This keeps Kompas free for everyone.",
     "err_consent": "Please tick that you agree to the privacy notice first.",
     "err_email": "This email address doesn't look right.",
     "err_too_many": "Too many attempts. Please try again in an hour.",
@@ -415,7 +418,7 @@
     "err_general": "Something went wrong while creating a reply. Your question was not counted. Please try again shortly.",
     "support_text": "Getting something out of these conversations? A voluntary contribution helps keep the chat free.",
     "support_button": "Support Mind Training",
-    "support_note": "You choose the amount. Payment goes through Gumroad.",
+    "support_note": "You choose the amount, from 1 euro. Payment goes through Gumroad.",
     "support_link": "Support the chat",
     "subtitle_short": "AI assistant",
     "start_title": "Hi, I'm Kompas",
@@ -438,6 +441,14 @@
     "msg_err_send": "The message could not be sent. Please try again later, or use the contact form at the bottom of the page.",
     "sent_title": "Message sent",
     "sent_text": "Thank you. Dennis reads your message himself and will get in touch with you personally.",
-    "sent_back": "Back"
+    "sent_back": "Back",
+    "counter": "{{used}}/{{limit}} questions today",
+    "counter_bonus_one": "+{{count}} extra",
+    "counter_bonus_other": "+{{count}} extra",
+    "support_extra": "Want to keep talking now? With a donation from 1 euro you get 10 extra questions right away, and you help keep Kompas free for everyone.",
+    "support_same_email": "When paying, use the same email address you logged in to Kompas with. Then come back and click below.",
+    "support_done": "I donated, get my questions",
+    "support_checking": "Checking...",
+    "support_not_yet": "Your extra questions have not arrived yet. It can take a minute, try again shortly. Used a different email address? Then send Dennis a message."
   }
 }

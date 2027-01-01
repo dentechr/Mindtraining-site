@@ -1,7 +1,10 @@
 import { useRef, useLayoutEffect } from 'react';
 import { gsap } from 'gsap';
 import { useTranslation } from 'react-i18next';
-import { ArrowRight, Play } from 'lucide-react';
+import { ArrowRight, Play, Heart } from 'lucide-react';
+
+// Zelfde Gumroad-link als in Kompas (VITE_STEUN_URL in Netlify)
+const STEUN_URL: string = import.meta.env.VITE_STEUN_URL || '';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -106,6 +109,15 @@ export default function AboutSection() {
                   {t('hero.btn_videos')}
                 </button>
               </div>
+              {STEUN_URL && (
+                <div className="mt-8 rounded-2xl border border-golden/40 bg-golden/10 p-5 text-left">
+                  <p className="font-serif text-white text-[22px] leading-tight flex items-center gap-2"><Heart className="w-5 h-5 text-golden" />{t('about.support_title')}</p>
+                  <p className="text-white/80 text-[15px] mt-2">{t('about.support_text')}</p>
+                  <a href={STEUN_URL} target="_blank" rel="noopener noreferrer" className="btn-glow mt-4 inline-flex items-center gap-2">
+                    <Heart className="w-4 h-4" />{t('about.support_button')}
+                  </a>
+                </div>
+              )}
             </div>
           </div>
 

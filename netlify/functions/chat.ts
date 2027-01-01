@@ -80,7 +80,7 @@ export default async (req: Request) => {
         }
       } catch (e) {
         console.error('Claude-fout', e);
-        if (!sentAny) await refundQuestion(h);
+        if (!sentAny) await refundQuestion(h, use.source);
         controller.enqueue(enc.encode('\n[[FOUT]]'));
       }
       controller.close();

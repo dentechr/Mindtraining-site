@@ -16,7 +16,7 @@ const EMAILJS_PUBLIC_KEY = 'mPb12NYgt-bexO2Xa';
 
 type View = 'start' | 'welcome' | 'code' | 'chat' | 'limit' | 'message' | 'sent';
 interface Msg { role: 'user' | 'assistant'; content: string; kind?: 'crisis' | 'error' | 'info' }
-interface Status { freeLeft: number; canAsk: boolean }
+interface Status { used?: number; limit?: number; freeLeft: number; bonusLeft?: number; canAsk: boolean }
 
 const TOKEN_KEY = 'mt_chat_token';
 const getToken = () => { try { return localStorage.getItem(TOKEN_KEY); } catch { return null; } };
@@ -46,7 +46,10 @@ function rich(text: string): ReactNode[] {
   while ((m = re.exec(text))) {
     out.push(...bold(text.slice(last, m.index), 't' + m.index));
     const url = safeUrl(m[2]);
-    out.push(url
+    const internal = url && /^https:\/\/(www\.)?mindtraining\.info\/?#([\w-]+)$/.exec(url);
+    out.push(internal
+      ? <a key={'a' + m.index} href={url} onClick={(e) => { e.preventDefault(); window.dispatchEvent(new CustomEvent('mt:goto', { detail: internal[2] })); }} className="underline text-golden hover:text-white">{m[1]}</a>
+      : url
       ? <a key={'a' + m.index} href={url} target="_blank" rel="noopener noreferrer" className="underline text-golden hover:text-white">{m[1]}</a>
       : <span key={'a' + m.index}>{m[1]}</span>);
     last = m.index + m[0].length;
@@ -79,6 +82,19 @@ export default function ChatWidget() {
   const listRef = useRef<HTMLDivElement>(null);
 
   // De gouden menuknop opent de chat; de Kompas-knop op de homepage gaat direct naar Kompas
+  // Een link naar een deel van de site: venster dicht en daarheen scrollen
+  useEffect(() => {
+    const onGoto = (e: Event) => {
+      const id = (e as CustomEvent<string>).detail;
+      const el = document.getElementById(id);
+      if (!el) { window.location.href = '/#' + id; return; }
+      setOpen(false);
+      setTimeout(() => el.scrollIntoView({ behavior: 'smooth' }), 150);
+    };
+    window.addEventListener('mt:goto', onGoto);
+    return () => window.removeEventListener('mt:goto', onGoto);
+  }, []);
+
   const goChatRef = useRef<() => void>(() => {});
   useEffect(() => {
     const onOpen = (e: Event) => {
@@ -118,14 +134,25 @@ export default function ChatWidget() {
 
   const logout = () => { setToken(null); setView('welcome'); setStatus(null); };
 
-  async function refreshStatus() {
+  async function refreshStatus(): Promise<Status | null> {
     try {
       const r = await api('/api/chat-status');
-      if (r.status === 401) { logout(); return; }
+      if (r.status === 401) { logout(); return null; }
       const j = await r.json();
       setStatus(j.status);
-    } catch { /* stil */ }
+      return j.status as Status;
+    } catch { return null; }
   }
+
+  // Na een donatie: extra vragen ophalen en verder praten
+  const [checking, setChecking] = useState(false);
+  const [notYet, setNotYet] = useState(false);
+  const checkDonation = async () => {
+    setChecking(true); setNotYet(false);
+    const st = await refreshStatus();
+    setChecking(false);
+    if (st?.canAsk) setView('chat'); else setNotYet(true);
+  };
 
   const welcome: Msg = { role: 'assistant', content: t('chat.first_message'), kind: 'info' };
 
@@ -261,7 +288,11 @@ export default function ChatWidget() {
     setBusy(false);
   };
 
-  const left = status ? (status.freeLeft > 0 ? t('chat.left_count', { count: status.freeLeft }) : t('chat.left_none')) : '';
+  const left = status && !status.canAsk ? t('chat.left_none') : '';
+  // Klein tellertje onder het invoerveld: 1/5 vandaag, plus eventuele extra vragen
+  const counter = status && status.limit
+    ? t('chat.counter', { used: status.used ?? 0, limit: status.limit }) + (status.bonusLeft ? ' · ' + t('chat.counter_bonus', { count: status.bonusLeft }) : '')
+    : '';
   const inChat = view === 'chat' || view === 'limit';
 
   const crisisCard = (
@@ -290,10 +321,10 @@ export default function ChatWidget() {
         <button
           onClick={() => setOpen(true)}
           aria-label={t('chat.open')}
-          className="fixed bottom-5 right-5 z-[90] flex items-center gap-2.5 rounded-full bg-gradient-to-br from-golden to-gold-deep text-deep-blue font-semibold pl-1.5 pr-5 h-14 shadow-glow hover:scale-105 transition-transform"
+          className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-[90] flex items-center gap-2.5 rounded-full bg-gradient-to-br from-golden to-gold-deep text-deep-blue font-semibold p-1.5 sm:pr-5 h-14 shadow-glow hover:scale-105 transition-transform"
         >
           <KompasAvatar size={44} badge={false} />
-          <span className="text-[15px]">{t('chat.button')}</span>
+          <span className="hidden sm:inline text-[15px]">{t('chat.button')}</span>
         </button>
       )}
 
@@ -466,14 +497,18 @@ export default function ChatWidget() {
                   {view === 'limit' && (
                     <div className="rounded-2xl border border-golden/40 bg-golden/10 p-5 space-y-3 sm:ml-11">
                       <p className="font-serif text-white text-[21px] leading-tight">{t('chat.limit_title')}</p>
-                      <p className="text-white/80 text-[14px]">{t('chat.limit_text')}</p>
+                      <p className="text-white/80 text-[14px]">{t('chat.limit_text', { count: status?.limit ?? 5 })}</p>
                       {STEUN_URL && (
                         <>
-                          <p className="text-white/80 text-[14px]">{t('chat.support_text')}</p>
+                          <p className="text-white/80 text-[14px]">{t('chat.support_extra')}</p>
                           <a href={STEUN_URL} target="_blank" rel="noopener noreferrer" className="btn-glow w-full !py-3 inline-flex items-center justify-center gap-2">
                             <Heart className="w-4 h-4" />{t('chat.support_button')}
                           </a>
-                          <p className="text-[12px] text-white/55">{t('chat.support_note')}</p>
+                          <p className="text-[12px] text-white/60">{t('chat.support_same_email')}</p>
+                          <button onClick={checkDonation} disabled={checking} className="w-full inline-flex items-center justify-center gap-2 rounded-full border border-golden/50 text-golden px-4 py-2.5 text-[14px] hover:bg-golden/10 disabled:opacity-60">
+                            <CheckCircle2 className="w-4 h-4" />{checking ? t('chat.support_checking') : t('chat.support_done')}
+                          </button>
+                          {notYet && <p className="text-[12px] text-white/70">{t('chat.support_not_yet')}</p>}
                         </>
                       )}
                       <button onClick={goMessage} className="w-full inline-flex items-center justify-center gap-2 rounded-full border border-white/25 text-white px-4 py-2.5 text-[14px] hover:bg-white/5">
@@ -511,7 +546,10 @@ export default function ChatWidget() {
                           </>
                         )}
                       </span>
-                      <span className={input.length > MAX_TEKENS - 50 ? 'text-golden' : ''}>{input.length}/{MAX_TEKENS}</span>
+                      <span>
+                        {counter && <span>{counter} · </span>}
+                        <span className={input.length > MAX_TEKENS - 50 ? 'text-golden' : ''}>{input.length}/{MAX_TEKENS}</span>
+                      </span>
                     </div>
                   </form>
                 )}

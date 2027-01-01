@@ -6,13 +6,14 @@ export const CONFIG = {
   zoekModel: 'claude-haiku-5-5', // maakt zoekwoorden van de vraag (goedkoop)
 
   // Gratis gebruik
-  gratisVragenPerDag: 10,
+  gratisVragenPerDag: 5,
+  extraVragenPerDonatie: 10, // extra vragen na een donatie van minstens 1 euro
 
   // Lengtes
   maxBerichtTekens: 600, // langste bericht dat een bezoeker mag sturen
-  maxAntwoordTokens: 500, // ongeveer 300 woorden
-  geschiedenisBerichten: 8, // hoeveel eerdere berichten meegaan (houdt kosten laag)
-  aantalStukken: 5, // hoeveel stukken uit de kennisbank per vraag
+  maxAntwoordTokens: 900, // ruim genoeg voor ongeveer 350 woorden
+  geschiedenisBerichten: 16, // hoeveel eerdere berichten meegaan, zodat Kompas het gesprek onthoudt
+  aantalStukken: 6, // hoeveel stukken uit de kennisbank per vraag
 
   // Inloggen
   codeGeldigMinuten: 10,
