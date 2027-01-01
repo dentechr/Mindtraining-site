@@ -16,7 +16,7 @@ const EMAILJS_PUBLIC_KEY = 'mPb12NYgt-bexO2Xa';
 
 type View = 'start' | 'welcome' | 'code' | 'chat' | 'limit' | 'message' | 'sent';
 interface Msg { role: 'user' | 'assistant'; content: string; kind?: 'crisis' | 'error' | 'info' }
-interface Status { used?: number; limit?: number; freeLeft: number; bonusLeft?: number; canAsk: boolean }
+interface Status { used?: number; total?: number; limit?: number; freeLeft: number; bonusLeft?: number; canAsk: boolean }
 
 const TOKEN_KEY = 'mt_chat_token';
 const getToken = () => { try { return localStorage.getItem(TOKEN_KEY); } catch { return null; } };
@@ -291,7 +291,7 @@ export default function ChatWidget() {
   const left = status && !status.canAsk ? t('chat.left_none') : '';
   // Klein tellertje onder het invoerveld: 1/5 vandaag, plus eventuele extra vragen
   const counter = status && status.limit
-    ? t('chat.counter', { used: status.used ?? 0, limit: status.limit }) + (status.bonusLeft ? ' · ' + t('chat.counter_bonus', { count: status.bonusLeft }) : '')
+    ? t('chat.counter', { used: status.used ?? 0, limit: status.total ?? status.limit })
     : '';
   const inChat = view === 'chat' || view === 'limit';
 
@@ -547,8 +547,9 @@ export default function ChatWidget() {
                         )}
                       </span>
                       <span>
-                        {counter && <span>{counter} · </span>}
-                        <span className={input.length > MAX_TEKENS - 50 ? 'text-golden' : ''}>{input.length}/{MAX_TEKENS}</span>
+                        {counter}
+                        {/* Tekenteller alleen als het bericht bijna te lang wordt */}
+                        {input.length > MAX_TEKENS - 50 && <span className="text-golden"> · {input.length}/{MAX_TEKENS}</span>}
                       </span>
                     </div>
                   </form>
